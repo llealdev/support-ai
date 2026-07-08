@@ -9,6 +9,14 @@ class SupportRequest(BaseModel):
     customer_id: str
 
 
+class ResolutionResult(BaseModel):
+    action: Literal["refund", "reship", "coupon", "explanation", "escalate"]
+    message_to_customer: str
+    refund_amount: Optional[float] = None
+    coupon_value: Optional[float] = None
+    needs_human_approval: bool = False
+
+
 class SupportResponse(BaseModel):
     order_id: str
     customer_id: str
