@@ -10,7 +10,7 @@ class Settings(BaseSettings):
 
     api_key: str
     llm_model: str = "llama-3.3-70b-versatile"
-    database: str
+    database_url: str
 
 
 settings = Settings()
