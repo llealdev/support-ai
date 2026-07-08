@@ -1,6 +1,11 @@
-def main():
-    print("Hello from support-ai!")
+from fastapi import FastAPI
+from routers import support
+
+app = FastAPI(title="Marketplace Support Agent")
+
+app.include_router(support.router)
 
 
-if __name__ == "__main__":
-    main()
+@app.get("/")
+def root():
+    return {"status": "online"}
