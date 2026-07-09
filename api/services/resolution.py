@@ -25,7 +25,7 @@ class ResolutionService:
 
         result = self.client.chat.completions.create(
             model=settings.llm_model,
-            message=[{"role": "user", "content": prompt}],
+            messages=[{"role": "user", "content": prompt}],
             temperature=0,
             response_model=ResolutionResult,
         )
