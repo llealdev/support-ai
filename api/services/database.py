@@ -32,7 +32,7 @@ def get_order_data(order_id: str, customer_id: str) -> dict | None:
     with engine.connect() as conn:
         row = conn.execute(
             query, {"order_id": order_id, "customer_id": customer_id}
-        ).fetchone
+        ).fetchone()
 
         if not row:
             return None
@@ -52,7 +52,7 @@ def format_order_context(data: dict) -> str:
     lines = [
         f"Order ID: {data['order_id']}",
         f"Status: {data['status']}",
-        f"Total values: R${['total_value']:.2f}",
+        f"Total values: R${data['total_value']:.2f}",
         f"Restaurant: {data['restaurant_name']} ({'open' if data['restaurant_is_open'] else 'closed'})",
         f"Customer: {data['customer_name']}",
         f"Customer total orders: {data['customer_total_orders']}",

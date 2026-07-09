@@ -55,7 +55,7 @@ class SupportService:
             message=request.message,
             intent=intent.value,
             order_context=order_context,
-            order_value=float(order_data["tota_value"]),
+            order_value=float(order_data["total_value"]),
         )
 
         if resolution.needs_human_approval:
@@ -82,6 +82,5 @@ class SupportService:
             resolved_autmoatically=True,
             message_to_customer=resolution.message_to_customer,
             action_taken=resolution.action,
-            escalation_sumary=escalation.summary_for_agent,
             needs_human_approval=False,
         )
